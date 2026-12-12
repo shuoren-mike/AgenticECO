@@ -1,0 +1,48 @@
+{
+  "episode_id": "gcd_e01",
+  "design": "gcd",
+  "provenance": "legacy",
+  "defect_class": "natural_post_route_hb_layer_cut_spacing",
+  "flow_knobs": {
+    "hbt_site_density": 0.18,
+    "place_density_lb_addon": 0.02,
+    "io_min_spacing_um": 1.6,
+    "detailed_route_end_iteration": 16
+  },
+  "checkpoint": {
+    "frozen_dir": "episodes/gcd_e01",
+    "routed_odb": "episodes/gcd_e01/checkpoint/routed.odb",
+    "routed_odb_sha256": "735c4ecf86d7b9b9134d55c16c87dbdbea9d409bd1875e9ac252bc7d5460a478",
+    "routed_def": "episodes/gcd_e01/checkpoint/routed.def",
+    "routed_def_sha256": "990feb6ea28b05ed05144d0d55e8584d6a150c01385abdc8ce8cc102e94120f0",
+    "baseline_drc_report": "episodes/gcd_e01/checkpoint/route_drc.rpt",
+    "routed_sdc": "episodes/gcd_e01/checkpoint/routed.sdc"
+  },
+  "source": {
+    "original_run_dir": "episodes/hbt_clean_compact_io1600_d018_p002_i16_20260712_v1",
+    "original_routed_odb": "episodes/hbt_clean_compact_io1600_d018_p002_i16_20260712_v1/results/asap7_3D/gcd/hbt_clean_compact_io1600_d018_p002_i16/5_route.odb",
+    "original_routed_odb_sha256": "735c4ecf86d7b9b9134d55c16c87dbdbea9d409bd1875e9ac252bc7d5460a478"
+  },
+  "baseline_metrics": {
+    "drc_violations": 4,
+    "drc_violation_types": {
+      "Cut Spacing": 4
+    },
+    "time_unit": "ps (ASAP7 liberty time_unit=1ps; STA worst_slack returned in ps)",
+    "clock_period_ps": 310.0,
+    "max_WNS_ps": "-34.97666059658008",
+    "max_WNS_ns": "-0.034976660596580084",
+    "WNS_fraction_of_clock": -0.1128,
+    "TNS_max_ps": "-205.14848235547694",
+    "failing_endpoints_max": "9",
+    "HBT_physical_vias": "74",
+    "total_power_W": "1.026138780e-03",
+    "power_report": "episodes/gcd_e01/signoff/power.rpt",
+    "signoff_final_metrics": "episodes/gcd_e01/signoff/final_metrics.tsv",
+    "metric_provenance": "TaiWei pinned OpenROAD DEF-reload OpenRCX+STA (signoff_final.tcl); real tool"
+  },
+  "signoff_drc_crosscheck": "4",
+  "notes": "Example sealed-episode manifest (paths relativized for release; hashes are the real seals).",
+  "generated_utc": "2026-07-19T14:55:45Z",
+  "drc_report_vs_signoff_agree": true
+}

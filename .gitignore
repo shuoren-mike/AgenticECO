@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+runs/
+workspace/
+secrets/
+*.key
+.env
+single_agent/backends.json
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.DS_Store
+*.swp

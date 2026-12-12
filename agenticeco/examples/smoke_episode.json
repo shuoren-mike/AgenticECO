@@ -1,0 +1,77 @@
+{
+  "schema_version": "agenticeco.episode/v1",
+  "episode_id": "smoke_reflect_then_accept_v4",
+  "design": "gcd_fixture",
+  "objective": "Exercise fan-out, algorithm assistance, EDA execution, independent verification, reflection, rollback, and commit",
+  "max_rounds": 3,
+  "budgets": {
+    "max_eda_runs": 3,
+    "max_parallel_specialists": 4
+  },
+  "reproducibility": {
+    "input_checkpoint_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tool_revisions": {
+      "episode_runtime": "v1",
+      "eda_fixture": "deterministic_smoke_v1"
+    }
+  },
+  "gates": {
+    "min_wns_ns": 0.0,
+    "max_drc_count": 0,
+    "require_lec": true,
+    "require_power_improvement": true
+  },
+  "specialist_provider": {"kind": "deterministic_local"},
+  "specialist_tasks": [
+    {"task_id": "sta", "role": "timing", "question": "Which action preserves timing?"},
+    {"task_id": "hbt", "role": "hbt_topology", "question": "Which action preserves the tier/HBT topology?"},
+    {"task_id": "drc", "role": "physical_risk", "question": "Which action has the lowest routing risk?"},
+    {"task_id": "lec", "role": "formal", "question": "What formal gate is required?"}
+  ],
+  "candidates": [
+    {
+      "candidate_id": "aggressive_resize",
+      "action": {"kind": "resize", "instance": "_bad_", "master": "BUF_X1_upper"},
+      "predicted_power_delta_w": -0.000002,
+      "predicted_risk": 0.9
+    },
+    {
+      "candidate_id": "guarded_resize",
+      "action": {"kind": "resize", "instance": "_good_", "master": "BUF_X2_upper"},
+      "predicted_power_delta_w": -0.000001,
+      "predicted_risk": 0.1
+    }
+  ],
+  "eda_provider": {
+    "kind": "deterministic_smoke",
+    "baseline": {
+      "wns_ns": 0.02,
+      "tns_ns": 0.0,
+      "drc_count": 0,
+      "total_power_w": 0.001,
+      "lec": "pass",
+      "checkpoint_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evidence_class": "synthetic_smoke"
+    },
+    "outcomes": {
+      "aggressive_resize": {
+        "wns_ns": 0.01,
+        "tns_ns": 0.0,
+        "drc_count": 1,
+        "total_power_w": 0.000998,
+        "lec": "pass",
+        "checkpoint_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evidence_class": "synthetic_smoke"
+      },
+      "guarded_resize": {
+        "wns_ns": 0.01,
+        "tns_ns": 0.0,
+        "drc_count": 0,
+        "total_power_w": 0.000999,
+        "lec": "pass",
+        "checkpoint_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "evidence_class": "synthetic_smoke"
+      }
+    }
+  }
+}

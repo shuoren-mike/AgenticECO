@@ -1,0 +1,24 @@
+{
+  "_doc": "Backend config for the vanilla single-agent operator (single_agent). Copy to backends.json and edit. Each backend is a general-purpose CLI coding agent invoked as the operator. Leave `proxy` values empty unless your network requires one; keep API keys unset if you authenticate via a CLI subscription login.",
+  "default": "claude",
+  "proxy": {
+    "HTTP_PROXY": "",
+    "HTTPS_PROXY": "",
+    "http_proxy": "",
+    "https_proxy": ""
+  },
+  "backends": {
+    "claude": {
+      "kind": "claude",
+      "command": ["claude"],
+      "model": "",
+      "extra": ["--output-format", "text"]
+    },
+    "codex": {
+      "kind": "codex",
+      "command": ["codex", "exec"],
+      "model": "",
+      "extra": ["--sandbox", "workspace-write"]
+    }
+  }
+}

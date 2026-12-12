@@ -1,0 +1,27 @@
+services:
+  # Frozen reproduction service: the image as built, nothing mounted.
+  agenticeco:
+    build:
+      context: ..
+      args:
+        BUILD_THREADS: ${AGENTICECO_BUILD_THREADS:-8}
+    image: agenticeco:latest
+    cpus: ${AGENTICECO_CPUS:-8}
+    environment:
+      - TAIWEI_ROOT=/opt/agenticeco/third_party/TaiWei
+    command: ["python3", "scripts/check_setup.py"]
+
+  # Live development service: repository bind-mounted over the image copy, so
+  # edits on the host run against the already-built engine.
+  dev:
+    image: agenticeco:latest
+    cpus: ${AGENTICECO_CPUS:-8}
+    volumes:
+      - ..:/opt/agenticeco
+    environment:
+      - TAIWEI_ROOT=/opt/agenticeco/third_party/TaiWei
+      - PYTHONPATH=/opt/agenticeco
+    working_dir: /opt/agenticeco
+    command: ["/bin/bash"]
+    stdin_open: true
+    tty: true

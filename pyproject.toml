@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agenticeco"
+version = "0.1.0"
+description = "Evidence-gated multi-agent post-route ECO for hybrid-bonded 3D-ICs, with the EcoRoute minimal-disturbance actuator"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+vision = ["numpy", "Pillow"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["agenticeco"]

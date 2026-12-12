@@ -1,0 +1,4 @@
+# Engine pins used to produce the paper's numbers (also in third_party/README.md)
+TaiWei            a73758a08da9a43eef88406fcc862ab1b5bd3547
+OpenROAD          305d3ba (built from the TaiWei commit above)
+Platform          ASAP7 (predictive PDK, shipped inside the engine tree)
